@@ -2,7 +2,7 @@
   "id": "FEAT-002",
   "type": "feat",
   "description": "Create comprehensive unit tests and integration tests for the anomaly detection application. This depends on FEAT-001 being completed first.",
-  "status": "pending",
+  "status": "in_progress",
   "steps": [
     "Step 1: Create AnomalyDetectorTest with test harness covering: valid attack pattern, too few events, outside time window, no low-packet events, state cleanup",
     "Step 2: Create SerializationTest for NetworkEventDeserializationSchema and AttackAnalysisSerializationSchema",
