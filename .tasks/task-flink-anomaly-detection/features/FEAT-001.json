@@ -1,0 +1,26 @@
+{
+  "id": "FEAT-001",
+  "type": "feat",
+  "description": "Create the Maven project structure, all source code (models, serialization, anomaly detector, main job class), and log4j2 configuration.",
+  "status": "in_progress",
+  "steps": [
+    "Step 1: Create pom.xml with Java 21, Flink 1.20.0 (provided), flink-connector-aws-kinesis-streams 5.1.0-1.20, Jackson databind, Log4j2, JUnit 5, flink-test-utils, maven-shade-plugin, maven-compiler-plugin",
+    "Step 2: Create src/main/resources/log4j2.properties",
+    "Step 3: Create NetworkEvent POJO with Jackson @JsonProperty annotations for snake_case",
+    "Step 4: Create AttackAnalysis POJO with Jackson @JsonProperty annotations for snake_case output",
+    "Step 5: Create NetworkEventDeserializationSchema using Jackson ObjectMapper",
+    "Step 6: Create AttackAnalysisSerializationSchema using Jackson ObjectMapper",
+    "Step 7: Create AnomalyDetector KeyedProcessFunction with ValueState-based pattern detection",
+    "Step 8: Create StreamingJob main class with KinesisStreamsSource and KinesisStreamsSink"
+  ],
+  "acceptance_criteria": [
+    "Running 'mvn clean compile' succeeds without errors",
+    "All Java source files compile correctly",
+    "The project structure follows standard Maven conventions"
+  ],
+  "verification": [
+    "Run 'cd /projects/sandbox/kiro-sample-flink-anomaly-detection-app && mvn clean compile' and verify BUILD SUCCESS"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

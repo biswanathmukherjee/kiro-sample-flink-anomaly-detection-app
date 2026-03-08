@@ -1,0 +1,7 @@
+{
+  "task_id": "task-flink-anomaly-detection",
+  "task_description": "Create a Java 21 Maven-based Apache Flink application for real-time anomaly detection on Amazon Kinesis Data Streams. The application reads network events from a KDS source topic, detects attack patterns (10-30 consecutive low-packet events followed by a high-packet event within 1 minute, per destination IP), performs attack analysis, and pushes results to a KDS target topic.",
+  "status": "in_progress",
+  "feature_order": ["FEAT-001", "FEAT-002"],
+  "blocked_reason": null
+}
