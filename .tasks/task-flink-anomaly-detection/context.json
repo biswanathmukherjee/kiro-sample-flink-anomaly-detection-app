@@ -1,0 +1,26 @@
+{
+  "project_type": "Java 21 Maven-based Apache Flink streaming application for anomaly detection on Amazon Kinesis Data Streams",
+  "language": "Java 21",
+  "build_system": "Maven 3.9.10 (installed via mise). Java 21 installed via mise. Use 'cd /projects/sandbox/kiro-sample-flink-anomaly-detection-app && mvn ...' to run Maven commands.",
+  "test_framework": "JUnit 5 with Flink test utilities (MiniCluster). Use flink-test-utils and flink-runtime for integration testing of the pipeline.",
+  "build_command": "cd /projects/sandbox/kiro-sample-flink-anomaly-detection-app && mvn clean package -DskipTests",
+  "test_command": "cd /projects/sandbox/kiro-sample-flink-anomaly-detection-app && mvn test",
+  "verification_instructions": "1. Run 'mvn clean package' to build the fat JAR. 2. Run 'mvn test' to execute all unit and integration tests. 3. Verify the shaded JAR is produced in target/ directory.",
+  "snapshot_or_generated_files": null,
+  "setup_instructions": "This is a greenfield project. 1. mise sets up Java 21 and Maven 3.9.10 via /projects/sandbox/kiro-sample-flink-anomaly-detection-app/mise.toml. 2. Create Maven project structure with pom.xml. 3. Run 'mvn clean compile' to verify setup.",
+  "environment_constraints": "OPEN_INTERNET network mode - full access to Maven Central and other repositories. Java 21 and Maven 3.9.10 available via mise. No Docker needed for builds.",
+  "contribution_requirements": "Greenfield project - no existing contribution guidelines. Follow standard Java/Maven conventions.",
+  "key_patterns": "Flink 1.20.x DataStream API. Use flink-connector-aws-kinesis-streams 5.1.0-1.20 for both source (KinesisStreamsSource) and sink (KinesisStreamsSink). Jackson for JSON serialization/deserialization. KeyedProcessFunction with ValueState for stateful pattern detection per destination IP. Event time processing with watermarks.",
+  "relevant_files": [
+    "pom.xml",
+    "src/main/java/com/amazonaws/services/msf/StreamingJob.java",
+    "src/main/java/com/amazonaws/services/msf/model/NetworkEvent.java",
+    "src/main/java/com/amazonaws/services/msf/model/AttackAnalysis.java",
+    "src/main/java/com/amazonaws/services/msf/operator/AnomalyDetector.java",
+    "src/main/java/com/amazonaws/services/msf/serde/NetworkEventDeserializationSchema.java",
+    "src/main/java/com/amazonaws/services/msf/serde/AttackAnalysisSerializationSchema.java",
+    "src/test/java/com/amazonaws/services/msf/operator/AnomalyDetectorTest.java",
+    "src/test/java/com/amazonaws/services/msf/StreamingJobIntegrationTest.java"
+  ],
+  "directory_structure": "Standard Maven layout: src/main/java for sources, src/test/java for tests, src/main/resources for config. Package: com.amazonaws.services.msf with sub-packages: model (POJOs), operator (Flink operators), serde (serialization/deserialization)."
+}
